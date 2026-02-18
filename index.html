@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Imup's Games ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgm-game" loop preload="auto"><source src="musik_game.mp3" type="audio/mpeg"></audio>
+    <audio id="bgm-happy" loop preload="auto"><source src="musik_suspen.mp3" type="audio/mpeg"></audio>
+    <audio id="bgm-closure" preload="auto"><source src="musik_romantis.mp3" type="audio/mpeg"></audio>
+
+    <div class="container" id="landing-page">
+        <h1 class="title">Valentine's Gift for<br><span>Imup</span></h1>
+        <div class="heart-container">
+            <button class="heart-btn" onclick="startGame()"></button>
+        </div>
+        <p class="hint">Klik tombol hatinyaa! ❤️</p>
+    </div>
+
+    <div id="game-page" class="hidden">
+        <div class="header">
+            <h2> You are my missing piece...</h2>
+            <p>Susun fotonya mup!</p>
+        </div>
+        <div id="puzzle-board"></div>
+        <div id="pieces-container"></div>
+    </div>
+
+    <div id="calc-game" class="container hidden">
+        <div class="float-bubble">one of our<br>core memory 🤪</div>
+        <div class="float-polaroid rotate-right">
+            <img src="imup_lucu1.jpeg" alt="Foto 1" onerror="this.src='https://via.placeholder.com/150?text=Foto+Imup'">
+        </div>
+        <div class="game-content">
+            <h2 class="sub-title">Tambah tambahan bub🧠</h2>
+            <p id="game-instruction" class="desc">Two numbers, one answer, just like us</p>
+            <div class="equation-box">
+                <input type="tel" id="input-imup" class="box-num" placeholder="..." maxlength="2">
+                <span class="math-symbol">+</span>
+                <div id="box-random" class="box-num display-only">?</div>
+                <span class="math-symbol">=</span>
+                <input type="tel" id="input-answer" class="box-num" placeholder="???" disabled>
+            </div>
+            <div id="timer-bar" class="hidden">⏳ <span id="timer-text">5</span> Detik!</div>
+            <div class="btn-area">
+                <button id="btn-start-math" class="action-btn" onclick="lockAndRoll()">Gas! 🚀</button>
+                <button id="btn-submit-math" class="action-btn hidden" onclick="checkAnswer()">Jawab!</button>
+            </div>
+            <p id="calc-msg" class="hint">Semangat sayang! 🥰</p>
+        </div>
+    </div>
+
+    <div id="word-game" class="container hidden">
+        <div class="float-bubble">"Ngooo<br>Ga nihh!? 😱"</div>
+        <div class="float-polaroid rotate-left">
+            <img src="imup_lucu2.jpeg" alt="Foto 2" onerror="this.src='https://via.placeholder.com/150?text=Foto+Imup'">
+        </div>
+        <div class="game-content">
+            <h2 class="sub-title">Buat kata Indo❤️</h2>
+            <p class="desc">You are my beginning, I am your ending!</p>
+            <div class="word-setup">
+                <div class="letter-group">
+                    <p>Awal</p>
+                    <input type="text" id="start-char" class="box-char" maxlength="1" placeholder="A-Z">
+                </div>
+                <span class="arrow">➡️</span>
+                <div class="letter-group">
+                    <p>Akhir</p>
+                    <div id="end-char" class="box-char display-char">?</div>
+                </div>
+            </div>
+            <div id="word-timer-bar" class="hidden">🔥 Sisa: <span id="word-timer-text">10</span>s</div>
+            <div id="full-word-area" class="hidden">
+                <p class="hint">Ketik kata lengkapnya:</p>
+                <input type="text" id="input-word" class="cute-input" placeholder="Jawab disini...">
+                <button class="action-btn" onclick="checkWordResult()">Cek Kata! ✨</button>
+            </div>
+            <button id="btn-lock-char" class="action-btn" onclick="lockChar()">Kunci Huruf 🔒</button>
+            <p id="word-msg" class="hint">Pilih huruf awal ya!</p>
+        </div>
+    </div>
+
+    <div id="find-word-game" class="container hidden">
+        <div class="float-bubble">"No matter how many choices,<br>my heart spells your name.🤓"</div>
+        <div class="game-content">
+            <h2 class="sub-title">Mata Elang Konon 🦅</h2>
+            <p class="desc">Cari kata ini di bawah:</p>
+            
+            <div class="target-box">
+                <span id="target-word">CINTA</span>
+            </div>
+
+            <div id="word-cloud-area">
+                </div>
+
+            <p id="find-word-msg" class="hint">Skor: <span id="find-score">0</span>/3</p>
+        </div>
+    </div>
+
+    <div id="happy-game" class="hidden">
+        <div class="alert-box">
+            <div class="sticker-area">
+                <img src="kucing.gif" alt="Cute Sticker" class="bouncing-sticker">
+            </div>
+            <h1>⚠️ SURVEY PENTING! ⚠️</h1>
+            <p class="question-text">Jawab sejujur jujurnyaa<br>Kamu <b>HAPPY</b> gak sama aku?</p>
+            <div class="happy-btn-group">
+                <button id="btn-yes" class="happy-btn yes" onclick="startClosure()">Happy Dong! 😍</button>
+                <button id="btn-no" class="happy-btn no" onclick="makeYesBigger()">Enggak 🙄</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="closure-page" class="hidden">
+        <div class="balloon-container">
+            <div class="balloon b1"><div class="heart-frame"><img src="foto1.jpeg" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=Love'"></div><div class="string"></div></div>
+            <div class="balloon b2"><div class="heart-frame"><img src="foto2.jpeg" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=You'"></div><div class="string"></div></div>
+            <div class="balloon b3"><div class="heart-frame"><img src="foto3.jpeg" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=Best'"></div><div class="string"></div></div>
+            <div class="balloon b4"><div class="heart-frame"><img src="foto4.jpeg" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=Part'"></div><div class="string"></div></div>
+            <div class="balloon b5"><div class="heart-frame"><img src="foto5.jpeg" onerror="this.src='https://via.placeholder.com/100/ff69b4/fff?text=Imup'"></div><div class="string"></div></div>
+        </div>
+        <div id="lyric-box" class="lyric-text"></div>
+        <div id="envelope-area" class="hidden" onclick="openEnvelope()">
+            <div class="envelope-wrapper">
+                <div class="envelope">
+                    <div class="letter">
+                        <div class="text">
+                            <strong>Dear Imup, ❤️</strong>
+                            <p>
+                                Makasih udah mau main game aneh ini. 
+                                Valentine kali ini aku sadar, kamu itu the best part dari semua hal yang aku jalanin. aku setuju banget love should be funn hehe, banyak core memory yang kita jalanin bareng mulai dari pdkt sampe sekarang. Sesederhana game angka kita, dijumlahin, dan hasilnya selalu selalu aku yang menang wkwkkw. Kayak kita. Dua orang yang mungkin beda sifat, beda cara mikir, tapi setiap kali digabungin… duaarr. Terus waktu pdkt juga kita sering main game huruf itu, kamu kasih awalan, aku kasih akhiran. You start it, I complete it. And somehow, it always feels right. Dan favorite game kamu, yang masihh sering banget kamu lontarkan, kita main cari kata di antara jalanan, tempat, baju orang, nama orangg wkwwkkwkw.  Di antara banyak pilihan, banyak kemungkinan, my heart still chooses you.  Kalau cinta itu permainan, aku nggak mau menang atau kalah. Aku cuma mau terus main bareng kamu. Because loving you isn’t just my favorite game it’s my favorite part of life. Happy Valentine’s Day, my love 
+                                <br><br>
+                                You are my best part.
+                                <br>
+                                I Love You! 🌹
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="heart-seal">❤️</div>
+            </div>
+            <p class="click-hint"> Klik Suratnya!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

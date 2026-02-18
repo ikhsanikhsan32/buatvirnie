@@ -1,0 +1,244 @@
+/* Reset & Base */
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+body {
+    background: linear-gradient(135deg, #ffe6eb 0%, #ffb6c1 100%);
+    height: 100vh; font-family: 'Quicksand', sans-serif;
+    overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.hidden { display: none !important; }
+
+/* Container Utama */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 25px;
+    text-align: center; width: 90%; max-width: 400px;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.2);
+    border: 3px solid #ffb6c1;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative; overflow: visible; margin-top: 10px; 
+}
+
+/* --- LEVEL 4: FIND WORD GAME (COMPACT FIX) --- */
+.target-box {
+    background: #ff1493;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 3px 0 #c71585;
+    animation: popIn 0.5s;
+}
+
+#word-cloud-area {
+    width: 100%;
+    /* Tinggi dikurangi agar muat 1 layar HP */
+    min-height: 220px; 
+    max-height: 280px;
+    background: #fff0f5;
+    border: 2px dashed #ffb6c1;
+    border-radius: 10px;
+    padding: 5px;
+    margin-bottom: 5px;
+    
+    /* Flexbox agar menyebar ke samping */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    gap: 4px; 
+    overflow: hidden;
+}
+
+.scattered-word {
+    position: relative;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    line-height: 1;
+    /* Font size diatur di JS */
+}
+
+.scattered-word:hover, .scattered-word:active {
+    transform: scale(1.2) rotate(0deg) !important; 
+    z-index: 999; 
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    color: #ff1493 !important;
+}
+
+.shake-anim { animation: shake 0.5s; color: red !important; background: #ffe6eb; }
+
+/* --- LEVEL 5: HAPPY GAME --- */
+#happy-game {
+    width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.5); position: absolute; top: 0; left: 0; z-index: 999;
+}
+.alert-box {
+    background: white; padding: 30px; border-radius: 30px; text-align: center;
+    width: 85%; max-width: 350px; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    border: 5px solid #ff1493; animation: bounceIn 0.8s; position: relative;
+}
+.sticker-area { margin-bottom: 15px; }
+.bouncing-sticker { width: 120px; animation: bounce 1.5s infinite; }
+.alert-box h1 { font-family: 'Pacifico', cursive; color: #ff1493; font-size: 1.5rem; margin-bottom: 10px; }
+.question-text { font-size: 1.1rem; color: #333; margin-bottom: 25px; line-height: 1.5; }
+
+.happy-btn-group { display: flex; flex-direction: column; align-items: center; position: relative; height: 180px; justify-content: center; }
+.happy-btn { padding: 12px 30px; border-radius: 50px; font-size: 1.1rem; border: none; cursor: pointer; font-weight: bold; width: 80%; transition: all 0.3s; }
+.happy-btn.yes { background: #ff1493; color: white; border: 2px solid #ff69b4; z-index: 100; margin-bottom: 40px; }
+.happy-btn.no { background: #f0f0f0; color: #555; border: 2px solid #ccc; font-size: 1rem; }
+
+/* --- CLOSURE PAGE (FINAL) --- */
+#closure-page {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff; z-index: 2000;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    overflow: hidden;
+}
+.balloon-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.balloon { position: absolute; bottom: -150px; display: flex; flex-direction: column; align-items: center; animation: floatUp 15s linear infinite; }
+.heart-frame {
+    width: 100px; height: 100px; background: #ff69b4;
+    clip-path: path("M50,90 C10,60 0,35 0,25 C0,10 15,0 25,0 C35,0 45,10 50,20 C55,10 65,0 75,0 C85,0 100,10 100,25 C100,35 90,60 50,90 Z");
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+.heart-frame img { width: 100%; height: 100%; object-fit: cover; }
+.string { width: 2px; height: 80px; background: rgba(0,0,0,0.2); margin-top: -5px; }
+.b1 { left: 10%; animation-duration: 12s; animation-delay: 0s; transform: scale(0.8); }
+.b2 { left: 30%; animation-duration: 15s; animation-delay: 2s; transform: scale(1); }
+.b3 { left: 50%; animation-duration: 13s; animation-delay: 1s; transform: scale(0.9); }
+.b4 { left: 70%; animation-duration: 16s; animation-delay: 4s; transform: scale(1.1); }
+.b5 { left: 85%; animation-duration: 14s; animation-delay: 0.5s; transform: scale(0.85); }
+@keyframes floatUp {
+    0% { bottom: -150px; opacity: 1; transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(20px) rotate(5deg); }
+    100% { bottom: 120%; opacity: 0.8; transform: translateX(-20px) rotate(-5deg); }
+}
+
+#lyric-box {
+    z-index: 10; font-family: 'Pacifico', cursive; color: #ff1493;
+    font-size: 2rem; text-align: center; max-width: 90%; padding: 20px;
+    min-height: 150px; opacity: 0; transition: opacity 1s ease-in-out;
+    text-shadow: 2px 2px 0px rgba(255, 230, 235, 1);
+}
+
+/* --- INTERACTIVE ENVELOPE (SCROLLABLE FIX) --- */
+#envelope-area {
+    position: absolute; z-index: 50; display: flex; flex-direction: column; align-items: center;
+    animation: popIn 1s; cursor: pointer;
+}
+.envelope-wrapper {
+    background: #ff69b4; width: 300px; height: 200px; position: relative;
+    border-radius: 0 0 10px 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.envelope-wrapper::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 5;
+    border-left: 150px solid transparent; border-right: 150px solid transparent;
+    border-top: 110px solid #ff85c1;
+    transform-origin: top; transition: transform 0.8s 0.5s;
+}
+.envelope-wrapper::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 4;
+    border-left: 150px solid #ff1493; border-right: 150px solid #ff1493;
+    border-top: 100px solid transparent; border-bottom: 100px solid #ff1493;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Kertas Surat - Fix Scroll & Rapi */
+.letter {
+    position: absolute; top: 10px; left: 15px; width: 270px; height: 180px;
+    background: white; z-index: 3; transition: transform 1s 1s, z-index 0.1s 1s;
+    border-radius: 5px; padding: 15px; overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Saat Surat Terbuka */
+.open-anim .letter { 
+    transform: translateY(-130px); z-index: 6; 
+    height: 320px; /* Tinggi Fix */
+    width: 280px; 
+    left: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+    overflow-y: auto; /* Aktifkan Scroll */
+}
+
+/* Desain Scrollbar Pink */
+.letter::-webkit-scrollbar { width: 5px; }
+.letter::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+.letter::-webkit-scrollbar-thumb { background: #ffb6c1; border-radius: 10px; }
+.letter::-webkit-scrollbar-thumb:hover { background: #ff69b4; }
+
+.letter .text {
+    font-family: 'Quicksand', sans-serif; font-size: 0.9rem; color: #333;
+    line-height: 1.6; opacity: 0; transition: opacity 1s 1.5s;
+    text-align: justify; /* Rata Kanan Kiri */
+    padding-right: 5px;
+}
+.letter strong { color: #d63384; font-size: 1.1rem; display: block; margin-bottom: 5px; }
+
+.heart-seal {
+    position: absolute; top: 80px; left: 50%; transform: translate(-50%, -50%);
+    font-size: 3rem; z-index: 6; transition: opacity 0.5s;
+}
+.click-hint { color: #d63384; margin-top: 20px; font-weight: bold; animation: pulse 1s infinite; }
+.open-anim .envelope-wrapper::before { transform: rotateX(180deg); z-index: 1; }
+.open-anim .heart-seal { opacity: 0; }
+.open-anim .letter .text { opacity: 1; }
+
+
+/* --- STYLE GAMES LAIN --- */
+.float-bubble { position: absolute; top: -50px; left: -20px; background: #fff0f5; color: #d63384; padding: 15px 20px; border-radius: 20px; border: 3px solid #ff69b4; font-size: 1rem; font-weight: bold; box-shadow: 4px 4px 0px rgba(255, 105, 180, 0.2); z-index: 20; transform: rotate(-5deg); min-width: 140px; }
+.float-bubble::after { content: ''; position: absolute; right: 20px; bottom: -12px; border-top: 12px solid #ff69b4; border-left: 10px solid transparent; border-right: 10px solid transparent; }
+.float-polaroid { position: absolute; top: -70px; right: -15px; width: 110px; height: 130px; background: white; padding: 6px; padding-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 25; transition: transform 0.3s; }
+.float-polaroid img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #ddd; }
+.float-polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 50; }
+.rotate-right { transform: rotate(10deg); } .rotate-left { transform: rotate(-10deg); }
+.game-content { margin-top: 10px; }
+.title { font-family: 'Pacifico', cursive; font-size: 2rem; color: #ff1493; margin-bottom: 5px; }
+.title span { color: #ff69b4; font-size: 2.5rem; }
+.sub-title { color: #d63384; margin-bottom: 10px; font-weight: bold; font-size: 1.5rem; }
+.desc { color: #555; margin-bottom: 20px; font-size: 1rem; }
+.hint { margin-top: 15px; color: #888; font-size: 0.9rem; }
+.cute-input { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ffb6c1; border-radius: 10px; font-size: 1.2rem; text-align: center; color: #333; outline: none; }
+.action-btn { background: #ff1493; color: white; border: none; padding: 12px 30px; font-size: 1.2rem; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4); transition: transform 0.2s; margin-top: 10px; }
+.action-btn:active { transform: scale(0.95); }
+.equation-box { display: flex; justify-content: center; align-items: center; gap: 5px; margin-bottom: 20px; }
+.box-num { width: 70px; height: 70px; border: 3px solid #ff69b4; border-radius: 15px; font-size: 1.8rem; text-align: center; color: #ff1493; font-weight: bold; font-family: 'Quicksand', sans-serif; outline: none; background: #fff0f5; padding: 0; }
+.display-only { display: flex; justify-content: center; align-items: center; background: #ffe6eb; border-style: dashed; }
+.math-symbol { font-size: 2rem; color: #d63384; font-weight: bold; }
+input:disabled { background: #eee; border-color: #ccc; color: #aaa; }
+input:focus { transform: scale(1.05); border-color: #ff1493; }
+#timer-bar { font-size: 1.2rem; color: red; font-weight: bold; margin-bottom: 15px; animation: pulse 0.5s infinite; }
+.word-setup { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 20px; }
+.letter-group p { font-size: 0.8rem; color: #888; margin-bottom: 5px; }
+.box-char { width: 60px; height: 60px; border: 3px solid #ff1493; border-radius: 10px; font-size: 2rem; text-align: center; text-transform: uppercase; color: #ff1493; font-weight: bold; outline: none; background: #fff; }
+.display-char { background: #ffe6eb; border-style: dashed; display: flex; justify-content: center; align-items: center; }
+.arrow { font-size: 1.5rem; margin-top: 20px; }
+#word-timer-bar { font-size: 1.5rem; color: #ff4500; font-weight: bold; margin: 10px 0; animation: pulse 0.2s infinite; }
+#game-page { width: 100%; height: 100%; flex-direction: column; align-items: center; padding-top: 10px; display: flex;}
+.header { text-align: center; margin-bottom: 10px; color: #d63384; }
+#puzzle-board { width: 300px; height: 300px; display: grid; grid-template-columns: repeat(4, 75px); grid-template-rows: repeat(4, 75px); background: rgba(255,255,255,0.5); border: 4px dashed #ff69b4; border-radius: 10px; margin-bottom: 20px; box-sizing: content-box; }
+.drop-zone { width: 75px; height: 75px; display: flex; justify-content: center; align-items: center; }
+#pieces-container { flex-grow: 1; width: 100%; position: relative; background: rgba(255,255,255,0.3); border-top: 2px solid white; }
+.puzzle-piece { width: 75px; height: 75px; position: absolute; cursor: grab; border: 1px solid white; border-radius: 4px; background-size: 300px 300px; touch-action: none; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); z-index: 10; }
+.puzzle-piece.snapped { position: relative !important; top: auto !important; left: auto !important; box-shadow: none; border: none; width: 75px !important; height: 75px !important; z-index: 1; }
+.heart-container { margin: 25px 0; display: flex; justify-content: center; }
+.heart-btn { background: #ff1493; width: 80px; height: 80px; border: none; transform: rotate(-45deg); cursor: pointer; animation: heartbeat 1.2s infinite; position: relative; color: white; font-family: 'Pacifico'; font-size: 1.2rem; }
+.heart-btn::before, .heart-btn::after { content: ""; background: #ff1493; border-radius: 50%; width: 80px; height: 80px; position: absolute; }
+.heart-btn::before { top: -40px; left: 0; } .heart-btn::after { left: 40px; top: 0; }
+.heart-btn span { display: block; transform: rotate(45deg); margin-top: 5px; margin-left: 5px; }
+@keyframes heartbeat { 0% { transform: scale(1) rotate(-45deg); } 50% { transform: scale(1.1) rotate(-45deg); } 100% { transform: scale(1) rotate(-45deg); } }
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); opacity: 1; } 70% { transform: scale(0.9); } 100% { transform: scale(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
